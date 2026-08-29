@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Para Você 💕</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #ffd1dc, #e8c7ff);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 500px;
+            background: rgba(255,255,255,0.95);
+            padding: 30px;
+            border-radius: 25px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        h1 {
+            color: #e75480;
+            margin-bottom: 10px;
+        }
+
+        .subtitulo {
+            color: #777;
+        }
+
+        #mensagem {
+            margin: 30px 0;
+            font-size: 20px;
+            line-height: 1.6;
+            color: #444;
+            min-height: 180px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        button {
+            background: #e75480;
+            color: white;
+            border: none;
+            padding: 15px 25px;
+            border-radius: 30px;
+            font-size: 17px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+        }
+
+        .coracao {
+            position: fixed;
+            bottom: -20px;
+            font-size: 20px;
+            animation: subir 5s linear infinite;
+        }
+
+        @keyframes subir {
+            from {
+                transform: translateY(0);
+                opacity: 1;
+            }
+
+            to {
+                transform: translateY(-110vh);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>💕 Para uma pessoa especial 💕</h1>
+
+        <p class="subtitulo">
+            Clique no botão e receba uma mensagem carinhosa ✨
+        </p>
+
+        <div id="mensagem">
+            Você é uma pessoa incrível e merece todo carinho do mundo. 🌷
+        </div>
+
+        <button onclick="mostrarMensagem()">
+            💌 Outra mensagem
+        </button>
+
+    </div>
+
+    <script>
+
+        const mensagens = [
+
+            "Você é uma pessoa maravilhosa, minha linda. Seu sorriso consegue deixar qualquer momento mais especial. 💕",
+
+            "Minha princesa 👑, nunca se esqueça de que você é incrível, inteligente, divertida e muito especial.",
+
+            "Minha flor 🌷, espero que você nunca duvide do seu valor. Você merece carinho, respeito, felicidade e muitos motivos para sorrir.",
+
+            "Você é simplesmente encantadora. Seu jeito, sua personalidade e sua maneira de ser fazem você ser única. ✨",
+
+            "Minha querida 💗, que seu dia seja tão bonito quanto o seu sorriso e tão especial quanto você.",
+
+            "Você é uma pessoa admirável, forte, carinhosa e cheia de qualidades. Nunca mude sua essência por causa da opinião de outras pessoas. 🌸",
+
+            "Ei, linda! 💕 Só passei para lembrar que você merece ser tratada com muito carinho e respeito.",
+
+            "Minha estrela ⭐, continue brilhando do seu jeito. Você não precisa ser igual a ninguém para ser especial.",
+
+            "Você tem um coração enorme e uma personalidade maravilhosa. É impossível não admirar a pessoa incrível que você é. 💖",
+
+            "Princesa, minha flor, minha querida... 🌹 Espero que nunca faltem motivos para você sorrir.",
+
+            "Você é inteligente, divertida, carinhosa, bonita por dentro e cheia de qualidades. Nunca se esqueça disso. 💕",
+
+            "Se hoje ninguém te lembrou: você é especial, importante e merece coisas boas na sua vida. 🌷",
+
+            "Minha linda, que todos os seus sonhos encontrem um caminho para se realizar. Você merece muita felicidade. ✨",
+
+            "Você é daquelas pessoas que tornam os momentos mais leves simplesmente por estar presente. 💗",
+
+            "Uma última coisa: nunca deixe ninguém fazer você esquecer o quanto você é incrível. 💕"
+
+        ];
+
+        let ultima = -1;
+
+        function mostrarMensagem() {
+
+            let numero;
+
+            do {
+                numero = Math.floor(Math.random() * mensagens.length);
+            } while (numero === ultima);
+
+            ultima = numero;
+
+            document.getElementById("mensagem").textContent =
+                mensagens[numero];
+        }
+
+
+        function criarCoracao() {
+
+            const coracao = document.createElement("div");
+
+            coracao.classList.add("coracao");
+
+            coracao.textContent = "💕";
+
+            coracao.style.left =
+                Math.random() * 100 + "vw";
+
+            coracao.style.animationDuration =
+                (3 + Math.random() * 4) + "s";
+
+            document.body.appendChild(coracao);
+
+            setTimeout(() => {
+                coracao.remove();
+            }, 7000);
+        }
+
+        setInterval(criarCoracao, 700);
+
+    </script>
+
+</body>
+</html>
